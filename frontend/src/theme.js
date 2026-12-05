@@ -6,21 +6,21 @@ import { createTheme, alpha } from "@mui/material/styles";
 // ═══════════════════════════════════════════════════════════════
 
 const BRAND = {
-    primary:    "#4f46e5",   // Indigo 600
-    primaryDk:  "#3730a3",   // Indigo 800
-    primaryLt:  "#818cf8",   // Indigo 400
-    secondary:  "#7c3aed",   // Violet 600
-    secondaryDk:"#5b21b6",   // Violet 800
-    secondaryLt:"#a78bfa",   // Violet 400
-    accent:     "#06b6d4",   // Cyan 500
-    success:    "#10b981",   // Emerald 500
-    warning:    "#f59e0b",   // Amber 500
-    error:      "#ef4444",   // Red 500
-    info:       "#3b82f6",   // Blue 500
+    primary: "#4f46e5",   // Indigo 600
+    primaryDk: "#3730a3",   // Indigo 800
+    primaryLt: "#818cf8",   // Indigo 400
+    secondary: "#7c3aed",   // Violet 600
+    secondaryDk: "#5b21b6",   // Violet 800
+    secondaryLt: "#a78bfa",   // Violet 400
+    accent: "#06b6d4",   // Cyan 500
+    success: "#10b981",   // Emerald 500
+    warning: "#f59e0b",   // Amber 500
+    error: "#ef4444",   // Red 500
+    info: "#3b82f6",   // Blue 500
 };
 
 const NEUTRAL = {
-    50:  "#f8fafc",
+    50: "#f8fafc",
     100: "#f1f5f9",
     200: "#e2e8f0",
     300: "#cbd5e1",
@@ -43,11 +43,11 @@ const RADIUS = {
 };
 
 const SHADOWS = {
-    card:    `0 1px 3px ${alpha("#0f172a", 0.04)}, 0 4px 16px ${alpha("#0f172a", 0.06)}`,
+    card: `0 1px 3px ${alpha("#0f172a", 0.04)}, 0 4px 16px ${alpha("#0f172a", 0.06)}`,
     cardHover: `0 4px 12px ${alpha("#0f172a", 0.06)}, 0 12px 40px ${alpha("#4f46e5", 0.10)}`,
     elevated: `0 8px 32px ${alpha("#0f172a", 0.08)}, 0 2px 8px ${alpha("#0f172a", 0.04)}`,
-    modal:   `0 24px 80px ${alpha("#0f172a", 0.16)}`,
-    glow:    `0 0 20px ${alpha("#4f46e5", 0.25)}`,
+    modal: `0 24px 80px ${alpha("#0f172a", 0.16)}`,
+    glow: `0 0 20px ${alpha("#4f46e5", 0.25)}`,
 };
 
 const theme = createTheme({
@@ -97,15 +97,15 @@ const theme = createTheme({
     typography: {
         fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         h1: { fontWeight: 800, fontSize: "2.5rem", lineHeight: 1.2, letterSpacing: "-0.02em", color: NEUTRAL[900] },
-        h2: { fontWeight: 700, fontSize: "2rem",   lineHeight: 1.25, letterSpacing: "-0.015em", color: NEUTRAL[900] },
-        h3: { fontWeight: 700, fontSize: "1.5rem", lineHeight: 1.3, letterSpacing: "-0.01em",  color: NEUTRAL[900] },
-        h4: { fontWeight: 700, fontSize: "1.25rem",lineHeight: 1.35, color: NEUTRAL[900] },
+        h2: { fontWeight: 700, fontSize: "2rem", lineHeight: 1.25, letterSpacing: "-0.015em", color: NEUTRAL[900] },
+        h3: { fontWeight: 700, fontSize: "1.5rem", lineHeight: 1.3, letterSpacing: "-0.01em", color: NEUTRAL[900] },
+        h4: { fontWeight: 700, fontSize: "1.25rem", lineHeight: 1.35, color: NEUTRAL[900] },
         h5: { fontWeight: 600, fontSize: "1.1rem", lineHeight: 1.4, color: NEUTRAL[800] },
-        h6: { fontWeight: 600, fontSize: "1rem",   lineHeight: 1.4, color: NEUTRAL[700] },
+        h6: { fontWeight: 600, fontSize: "1rem", lineHeight: 1.4, color: NEUTRAL[700] },
         subtitle1: { fontWeight: 500, fontSize: "0.95rem", color: NEUTRAL[600] },
         subtitle2: { fontWeight: 500, fontSize: "0.85rem", color: NEUTRAL[500] },
         body1: { fontSize: "0.9375rem", lineHeight: 1.6, color: NEUTRAL[700] },
-        body2: { fontSize: "0.875rem",  lineHeight: 1.55, color: NEUTRAL[600] },
+        body2: { fontSize: "0.875rem", lineHeight: 1.55, color: NEUTRAL[600] },
         button: { fontWeight: 600, fontSize: "0.875rem", textTransform: "none", letterSpacing: "0.01em" },
         caption: { fontSize: "0.75rem", color: NEUTRAL[500] },
         overline: { fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: NEUTRAL[400] },

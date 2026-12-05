@@ -9,7 +9,7 @@ const askDoubt = async (req, res) => {
         const { question, messages } = req.body;
 
         let finalMessages = [];
-        let model = "llama-3.1-8b-instant"; // High-quality text model
+        let hasImage = false;
 
         const systemPrompt = `
 You are an AI Doubt Solver integrated into the Axiora School Management System.
@@ -29,8 +29,6 @@ Keep explanations student-friendly.
 `;
 
         if (messages && Array.isArray(messages)) {
-            let hasImage = false;
-
             // Formulate messages and detect if there is any image in history
             finalMessages = messages.map(msg => {
                 if (msg.role === "user" && Array.isArray(msg.content)) {
@@ -53,10 +51,6 @@ Keep explanations student-friendly.
                     content: systemPrompt
                 });
             }
-
-            if (hasImage) {
-                model = "llama-3.2-11b-vision-preview"; // Switch to vision model
-            }
         } else {
             // Fallback for simple legacy text request
             if (!question || question.trim() === "") {
@@ -76,13 +70,27 @@ Keep explanations student-friendly.
             ];
         }
 
-        const completion =
-            await groq.chat.completions.create({
-                model: model,
+        // Active Groq models: qwen/qwen3.8-27b supports text+image, openai/gpt-oss-120b for text
+        const primaryModel = hasImage ? "qwen/qwen3.8-27b" : "openai/gpt-oss-120b";
+        const fallbackModel = "qwen/qwen3.8-27b";
+
+        let completion;
+        try {
+            completion = await groq.chat.completions.create({
+                model: primaryModel,
                 messages: finalMessages,
                 temperature: 0.7,
                 max_tokens: 1024,
             });
+        } catch (primaryErr) {
+            console.warn(`Primary model ${primaryModel} failed (${primaryErr.message}). Attempting fallback with ${fallbackModel}...`);
+            completion = await groq.chat.completions.create({
+                model: fallbackModel,
+                messages: finalMessages,
+                temperature: 0.7,
+                max_tokens: 1024,
+            });
+        }
 
         const answer =
             completion.choices[0]?.message?.content ||
@@ -98,6 +106,7 @@ Keep explanations student-friendly.
         return res.status(500).json({
             message:
                 "An error occurred while communicating with the AI. Please try again later.",
+            error: error.message,
         });
     }
 };
